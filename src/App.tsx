@@ -3,7 +3,7 @@ import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
 import {
   ArrowUpRight, BriefcaseBusiness, ChevronLeft, ChevronRight, Code2, Database,
   Download,   ExternalLink, Layers3, MapPin, Menu,
-  Moon, ServerCog, Sun, X, CheckCircle2, Building2, GraduationCap,
+  Mail, Moon, Phone, ServerCog, Sun, X, CheckCircle2, Building2, GraduationCap,
   ShoppingBag, ShieldCheck, Zap, Sparkles, Wrench
 } from 'lucide-react'
 import ekunsulta from './assets/e-kunsulta.PNG'
@@ -142,7 +142,7 @@ function App() {
     setMenuOpen(false)
   }
 
-  const navItems = ['Home', 'About', 'Skills', 'Experience', 'Projects', 'Services']
+  const navItems = ['Home', 'About', 'Skills', 'Experience', 'Projects', 'Services', 'Contact']
   const filters = ['All', 'Government', 'Education', 'Business']
   const filteredProjects = filter === 'All' ? projects : projects.filter(project => project.category === filter)
 
@@ -696,6 +696,52 @@ function App() {
               </div>
             </div>
             <div className="interests"><p>Academic interests</p>{['Information Systems', 'Enterprise Software', 'Database Engineering', 'Business Automation', 'AI Integration'].map(item => <span key={item}>{item}</span>)}</div>
+          </motion.div>
+        </section>
+
+        <section id="contact" className="section contact-section">
+          <motion.div
+            className="contact-copy"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-50px' }}
+            transition={{ duration: 0.6 }}
+          >
+            <p className="eyebrow">07 / CONTACT</p>
+            <h2>Let’s build something <span>meaningful.</span></h2>
+            <p>Have a project, collaboration, or opportunity in mind? Reach out through email or phone.</p>
+            <div className="contact-details">
+              <div>
+                <Mail size={18} />
+                <span>
+                  <small>Email</small>
+                  <a href="mailto:steve.dlcrz08@gmail.com">steve.dlcrz08@gmail.com</a>
+                  <a href="mailto:steve.dlcrz858@gmail.com">steve.dlcrz858@gmail.com</a>
+                </span>
+              </div>
+              <div>
+                <Phone size={18} />
+                <span>
+                  <small>Phone</small>
+                  <a href="tel:+639610394664">0961 039 4664</a>
+                </span>
+              </div>
+            </div>
+          </motion.div>
+          <motion.div
+            className="contact-card"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-50px' }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            <div className="contact-card-mark"><ArrowUpRight size={20} /></div>
+            <p className="eyebrow">LET’S TALK</p>
+            <h3>Have something in mind?</h3>
+            <p>Send me a message and tell me a little about what you’re looking to build.</p>
+            <a className="primary-button" href="mailto:steve.dlcrz08@gmail.com">
+              Email me <ArrowUpRight size={17} />
+            </a>
           </motion.div>
         </section>
 
