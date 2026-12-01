@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
 import {
   ArrowUpRight, BriefcaseBusiness, ChevronLeft, ChevronRight, Code2, Database,
@@ -6,6 +6,13 @@ import {
   Mail, Moon, Phone, ServerCog, Sun, X, CheckCircle2, Building2, GraduationCap,
   ShoppingBag, ShieldCheck, Zap, Sparkles, Wrench
 } from 'lucide-react'
+import {
+  siCss, siExpress, siGit, siGithub, siGooglegemini, siHtml5,
+  siJavascript, siMistralai, siMysql, siNestjs, siNodedotjs, siNpm, siOllama,
+  siPhp, siPostman, siReact, siSqlite, siTailwindcss, siTypescript, siVite,
+  siXampp
+} from 'simple-icons'
+import type { SimpleIcon } from 'simple-icons'
 import ekunsulta from './assets/e-kunsulta.PNG'
 import findMyItemDashboard from './assets/findmyitem-dashboard.PNG'
 import findMyItemFoundItems from './assets/findmyitem-found-items.PNG'
@@ -55,6 +62,30 @@ const skills = [
   { title: 'AI & Integrations', icon: Zap, items: ['Gemini API', 'Ollama', 'Mistral', 'AI Chatbots', 'API Integration', 'Workflow Automation'] },
   { title: 'Systems', icon: ShieldCheck, items: ['System Analysis', 'Software Architecture', 'Role-Based Access', 'Business Automation', 'Software Testing', 'Deployment'] },
 ]
+
+const technologyIcons: Record<string, SimpleIcon> = {
+  'React.js': siReact,
+  JavaScript: siJavascript,
+  TypeScript: siTypescript,
+  HTML5: siHtml5,
+  CSS3: siCss,
+  'Tailwind CSS': siTailwindcss,
+  Vite: siVite,
+  PHP: siPhp,
+  'Node.js': siNodedotjs,
+  'Express.js': siExpress,
+  NestJS: siNestjs,
+  MySQL: siMysql,
+  SQLite: siSqlite,
+  Git: siGit,
+  GitHub: siGithub,
+  XAMPP: siXampp,
+  Postman: siPostman,
+  npm: siNpm,
+  'Gemini API': siGooglegemini,
+  Ollama: siOllama,
+  Mistral: siMistralai,
+}
 
 const experience = [
   ['2018', 'Technical Installation and Electronics', 'Television installation and repair, basic electronics, and technical troubleshooting.'],
@@ -129,6 +160,19 @@ function App() {
     setSelectedProject(project)
   }
 
+  const handleContactSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const formData = new FormData(event.currentTarget)
+    const name = String(formData.get('name') ?? '')
+    const email = String(formData.get('email') ?? '')
+    const inquiry = String(formData.get('inquiry') ?? '')
+    const message = String(formData.get('message') ?? '')
+    const subject = encodeURIComponent(`${inquiry} — ${name}`)
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nInquiry: ${inquiry}\n\n${message}`)
+
+    window.location.href = `mailto:steve.dlcrz08@gmail.com?subject=${subject}&body=${body}`
+  }
+
   useEffect(() => {
     if (!selectedProject?.previewImages) return
     const interval = window.setInterval(() => {
@@ -157,7 +201,8 @@ function App() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
-          <span>SDC</span>
+          <span className="brand-monogram">SDC</span>
+          <span className="brand-name">Steve De La Cruz<small>FULL-STACK DEVELOPER</small></span>
         </motion.button>
         <nav className="desktop-nav" aria-label="Main navigation">
           {navItems.map(item => {
@@ -315,8 +360,21 @@ function App() {
               animate={{ y: [-3, 4, -3] }}
               transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
             />
+            <div className="hero-visual-index">01 <span>—</span> DIGITAL SYSTEMS</div>
+            <div className="hero-visual-caption">
+              <span>Steve De La Cruz</span>
+              <small>Full-stack developer · Rizal, PH</small>
+            </div>
           </motion.div>
         </section>
+
+        <div className="tech-marquee" aria-hidden="true">
+          <div className="tech-marquee-track">
+            {['React', 'TypeScript', 'Node.js', 'PHP', 'MySQL', 'System Design', 'React', 'TypeScript', 'Node.js', 'PHP', 'MySQL', 'System Design'].map((technology, index) => (
+              <span key={`${technology}-${index}`}>{technology}<i /></span>
+            ))}
+          </div>
+        </div>
 
         <section id="about" className="section">
           <motion.div
@@ -462,18 +520,35 @@ function App() {
                   <p className="eyebrow">{skills[skillTab].title}</p>
                   <h3>{skills[skillTab].title} toolkit</h3>
                   <div className="tag-grid">
-                    {skills[skillTab].items.map((item, index) => (
-                      <motion.div
-                        className="technology-tag"
-                        key={item}
-                        initial={{ opacity: 0, scale: 0.94, y: 8 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        transition={{ delay: index * 0.03, duration: 0.3 }}
-                        whileHover={{ scale: 1.04, y: -2 }}
-                      >
-                        {item}
-                      </motion.div>
-                    ))}
+                    {skills[skillTab].items.map((item, index) => {
+                      const technologyIcon = technologyIcons[item]
+                      const CategoryIcon = skills[skillTab].icon
+
+                      return (
+                        <motion.div
+                          className="technology-tag"
+                          key={item}
+                          initial={{ opacity: 0, scale: 0.94, y: 8 }}
+                          animate={{ opacity: 1, scale: 1, y: 0 }}
+                          transition={{ delay: index * 0.03, duration: 0.3 }}
+                          whileHover={{ scale: 1.04, y: -2 }}
+                        >
+                          <span
+                            className={`technology-logo ${technologyIcon ? 'has-brand-icon' : 'concept-icon'}`}
+                            style={technologyIcon ? { color: `#${technologyIcon.hex}` } : undefined}
+                          >
+                            {technologyIcon ? (
+                              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path fill="currentColor" d={technologyIcon.path} />
+                              </svg>
+                            ) : (
+                              <CategoryIcon size={25} aria-hidden="true" />
+                            )}
+                          </span>
+                          <span className="technology-name">{item}</span>
+                        </motion.div>
+                      )
+                    })}
                   </div>
                 </motion.div>
               </AnimatePresence>
@@ -729,19 +804,45 @@ function App() {
             </div>
           </motion.div>
           <motion.div
-            className="contact-card"
+            className="contact-form-card"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <div className="contact-card-mark"><ArrowUpRight size={20} /></div>
-            <p className="eyebrow">LET’S TALK</p>
-            <h3>Have something in mind?</h3>
-            <p>Send me a message and tell me a little about what you’re looking to build.</p>
-            <a className="primary-button" href="mailto:steve.dlcrz08@gmail.com">
-              Email me <ArrowUpRight size={17} />
-            </a>
+            <p className="eyebrow">PROJECT INQUIRY</p>
+            <h3>Tell me what you have in mind.</h3>
+            <form className="contact-form" onSubmit={handleContactSubmit}>
+              <div className="form-row">
+                <label>
+                  Your name
+                  <input name="name" type="text" autoComplete="name" placeholder="Juan Dela Cruz" required />
+                </label>
+                <label>
+                  Email address
+                  <input name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
+                </label>
+              </div>
+              <label>
+                What can I help you with?
+                <select name="inquiry" defaultValue="" required>
+                  <option value="" disabled>Select an inquiry type</option>
+                  <option value="Hiring / employment">Hiring me / employment</option>
+                  <option value="Project build">Build a project</option>
+                  <option value="Commission">Commission / freelance work</option>
+                  <option value="Consultation">Consultation or collaboration</option>
+                  <option value="Other">Other</option>
+                </select>
+              </label>
+              <label>
+                Project details
+                <textarea name="message" rows={5} placeholder="Share a few details about your project or inquiry..." required />
+              </label>
+              <button className="primary-button" type="submit">
+                Continue to email <ArrowUpRight size={17} />
+              </button>
+              <p className="contact-form-note">Your email app will open with this message ready to send.</p>
+            </form>
           </motion.div>
         </section>
 

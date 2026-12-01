@@ -1,5 +1,6 @@
 :root {
   font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -13,6 +14,7 @@
   --accent-soft: rgba(91, 151, 255, .13);
 }
 :root[data-theme="light"] {
+  color-scheme: light;
   --bg: #f4f6fa;
   --surface: #ffffff;
   --surface-2: #edf1f8;
@@ -39,4 +41,4 @@ button:focus-visible, a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
-::selection { background: var(--accent); color: white; }
+::selection { background: var(--accent); color: var(--bg); }
