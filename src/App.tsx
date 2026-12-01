@@ -6,37 +6,6 @@ import {
   Moon, ServerCog, Sun, X, CheckCircle2, Building2, GraduationCap,
   ShoppingBag, ShieldCheck, Zap, Sparkles, Wrench
 } from 'lucide-react'
-import caintaPhoto from './assets/cainta-photo.PNG'
-import caintaMisHomeCategories from './assets/cainta-mis-home-categories.png'
-import caintaMisLogin from './assets/cainta-mis-login.jpg'
-import caintaMisNotifications from './assets/cainta-mis-notifications.jpg'
-import caintaMisAdminFinance from './assets/cainta-mis-admin-finance.png'
-import caintaMisStudioOperator from './assets/cainta-mis-studio-operator.png'
-import caintaMisCustomerPrintOrders from './assets/cainta-mis-customer-print-orders.png'
-import caintaMisCustomerBookings from './assets/cainta-mis-customer-bookings.png'
-import caintaMisStudioDashboard from './assets/cainta-mis-studio-dashboard.png'
-import caintaMisWhyBook from './assets/cainta-mis-why-book.png'
-import caintaMisFeaturedStudios from './assets/cainta-mis-featured-studios.png'
-import caintaMisHowItWorks from './assets/cainta-mis-how-it-works.png'
-import caintaMisCalendar from './assets/cainta-mis-calendar.png'
-import caintaMisConflicts from './assets/cainta-mis-conflicts.png'
-import caintaMisAdminGrossSales from './assets/cainta-mis-admin-gross-sales.jpg'
-import caintaMisAdminOverview from './assets/cainta-mis-admin-overview.png'
-import caintaMisReportsDetailed from './assets/cainta-mis-reports-detailed.jpg'
-import caintaMisReportsTrends from './assets/cainta-mis-reports-trends.png'
-import caintaMisReportsAnalytics from './assets/cainta-mis-reports-analytics.png'
-import caintaMisReviews from './assets/cainta-mis-reviews.png'
-import caintaMisCustomerSavedStudios from './assets/cainta-mis-customer-saved-studios.jpg'
-import caintaMisAdminStudios from './assets/cainta-mis-admin-studios.jpg'
-import caintaMisStudioManagement from './assets/cainta-mis-studio-management.jpg'
-import caintaMisAdminSubscriptions from './assets/cainta-mis-admin-subscriptions.png'
-import caintaMisSystemUsers from './assets/cainta-mis-system-users.png'
-import caintaMisWalkinPayment from './assets/cainta-mis-walkin-payment.jpg'
-import caintaMisWalkinConfirmed from './assets/cainta-mis-walkin-confirmed.png'
-import caintaMisWalkinService from './assets/cainta-mis-walkin-service.png'
-import caintaMisWalkinCustomerForm from './assets/cainta-mis-walkin-customer-form.jpg'
-import caintaMisPrintShop from './assets/cainta-mis-print-shop.png'
-import caintaMisPaymentProofs from './assets/cainta-mis-payment-proofs.png'
 import ekunsulta from './assets/e-kunsulta.PNG'
 import findMyItemDashboard from './assets/findmyitem-dashboard.PNG'
 import findMyItemFoundItems from './assets/findmyitem-found-items.PNG'
@@ -48,7 +17,6 @@ import findMyItemMyClaims from './assets/findmyitem-my-claims.PNG'
 import findMyItemHonorRoll from './assets/findmyitem-honor-roll.PNG'
 import findMyItemMyQr from './assets/findmyitem-my-qr.PNG'
 import occhris from './assets/occhris.PNG'
-import procurement from './assets/procurement.PNG'
 import schoolEnrollment from './assets/school-enrollment.PNG'
 import silangPos from './assets/silang-pos.PNG'
 import universalScheduler from './assets/universal-scheduler.PNG'
@@ -71,11 +39,9 @@ type Project = {
 }
 
 const projects: Project[] = [
-  { name: 'Cainta Photography Studio MIS', category: 'Business', description: 'A management system for customer bookings, studio packages, schedules, payments, and operations.', problem: 'Reservations and studio operations require reliable scheduling and customer records.', solution: 'Provide an organized booking workflow with packages, availability, and payment monitoring.', features: ['Customer management', 'Booking management', 'Package catalog', 'Schedule availability', 'Reservations', 'Payment monitoring'], technologies: ['React', 'TypeScript', 'Node.js', 'Database'], role: 'Full-stack development and database design', status: 'In development', image: caintaPhoto, previewImages: [caintaMisHomeCategories, caintaMisLogin, caintaMisAdminOverview, caintaMisAdminGrossSales, caintaMisAdminFinance, caintaMisAdminStudios, caintaMisAdminSubscriptions, caintaMisSystemUsers, caintaMisStudioDashboard, caintaMisStudioOperator, caintaMisStudioManagement, caintaMisCalendar, caintaMisConflicts, caintaMisReportsAnalytics, caintaMisReportsDetailed, caintaMisReportsTrends, caintaMisReviews, caintaMisPaymentProofs, caintaMisCustomerBookings, caintaMisCustomerPrintOrders, caintaMisCustomerSavedStudios, caintaMisWalkinCustomerForm, caintaMisWalkinService, caintaMisWalkinPayment, caintaMisWalkinConfirmed, caintaMisPrintShop, caintaMisNotifications, caintaMisFeaturedStudios, caintaMisHowItWorks, caintaMisWhyBook] },
   { name: 'E-Kunsulta Guidance Counseling System', category: 'Education', description: 'An appointment platform for student counseling requests and counselor availability.', problem: 'Appointment requests and status updates need a consistent, accessible process.', solution: 'Create a web-based scheduling workflow for booking, approval, and monitoring.', features: ['Appointment booking', 'Counselor availability', 'Approval workflow', 'Rescheduling', 'Cancellation', 'Status monitoring'], technologies: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript'], role: 'Web development and database implementation', status: 'Completed concept', image: ekunsulta },
   { name: 'FindMyItem Lost and Found Portal', category: 'Government', description: 'A campus lost-and-found portal for reporting, locating, claiming, and recovering belongings.', problem: 'Lost items are difficult to record and match with their rightful owners.', solution: 'Centralize lost and found reports with location hotspots, QR stickers, claims, and recovery analytics.', features: ['Lost item reports', 'Found item registration', 'Claim management', 'QR stickers', 'Campus hotspot map', 'Recovery tracking'], technologies: ['React', 'TypeScript', 'Node.js', 'Database'], role: 'System design and full-stack development', status: 'In development', image: findMyItemDashboard, previewImages: [findMyItemDashboard, findMyItemLostItems, findMyItemFoundItems, findMyItemReportLost, findMyItemReportFound, findMyItemMyClaims, findMyItemQrScan, findMyItemHonorRoll, findMyItemMyQr] },
   { name: 'OCC HR Information System', category: 'Government', description: 'A human resources platform for employee records, attendance, contracts, leave, payroll, and performance.', problem: 'HR records and organizational analytics are commonly managed through separate processes.', solution: 'Bring core HR operations into role-based dashboards with reporting and document workflows.', features: ['Employee records', 'Contracts', 'Attendance', 'Leave management', 'Performance', 'Payroll'], technologies: ['React', 'TypeScript', 'Node.js', 'Database'], role: 'Full-stack development and system integration', status: 'In development', image: occhris },
-  { name: 'LGU Automated Procurement and Supplier Evaluation', category: 'Government', description: 'A procurement platform for APP planning, requisitions, solicitations, obligations, and supplier evaluation.', problem: 'Manual procurement processes slow approvals and make audit trails difficult to manage.', solution: 'Digitize procurement workflows with role-based access, supplier evaluation, and budget reporting.', features: ['APP planning', 'Requisitions', 'RFQ and solicitation', 'Supplier evaluation', 'Contracts', 'Budget tracking'], technologies: ['React', 'Node.js', 'NestJS', 'MySQL', 'Gemini API'], role: 'Full-stack development and system integration', status: 'In development', image: procurement },
   { name: 'School Enrollment and Scheduling System', category: 'Education', description: 'A school enrollment platform for students, grade levels, sections, teachers, and academic setup.', problem: 'Enrollment records and section capacity are difficult to manage across academic terms.', solution: 'Centralize the school year setup, student entry, sections, teaching loads, and enrollment operations.', features: ['Student enrollment', 'Grade levels', 'Sections', 'Teacher management', 'Teaching load', 'Enrollment reports'], technologies: ['React', 'TypeScript', 'PHP', 'Node.js', 'MySQL'], role: 'System analysis and full-stack development', status: 'In development', image: schoolEnrollment },
   { name: 'Silang Mart POS and Inventory', category: 'Business', description: 'A retail and wholesale platform for POS transactions, inventory, warehouses, and logistics.', problem: 'Businesses need accurate stock records and a reliable transaction history.', solution: 'Combine point-of-sale workflows with inventory monitoring, procurement, and delivery operations.', features: ['POS transactions', 'Inventory monitoring', 'Wholesale pricing', 'Products', 'Warehouse', 'Dispatch tracking'], technologies: ['React', 'Node.js', 'MySQL'], role: 'Application development and database integration', status: 'In development', image: silangPos },
   { name: 'Universal AI Academic Scheduler', category: 'Education', description: 'A three-term academic scheduling system for rooms, faculty workloads, sections, and conflict detection.', problem: 'Academic schedules are complex and vulnerable to room, teacher, and time conflicts.', solution: 'Provide a data-driven scheduling grid with AI-guided evaluation and workload constraints.', features: ['Timetable generation', 'Room allocation', 'Teacher workloads', 'Conflict detection', 'Term calendars', 'AI copilot'], technologies: ['React', 'TypeScript', 'Node.js', 'AI Integration'], role: 'System design and application development', status: 'In development', image: universalScheduler },
@@ -378,7 +344,7 @@ function App() {
                 My journey in technology started with hands-on technical work, including television installation and repair, basic electronics, computer hardware setup and troubleshooting, and air-conditioning installation and maintenance. Over time, my interest grew beyond hardware and technical services, leading me into the world of software development and system engineering.
               </p>
               <p>
-                I have developed an interest in building practical, scalable, and user-centered digital solutions. My experience and projects involve developing various information systems, including LGU Management Systems, Procurement and Supplier Evaluation Systems, School Information Management Systems, Human Resource Information Systems, Point of Sale Systems, Barangay Complaint Management Systems, and other business applications.
+                I have developed an interest in building practical, scalable, and user-centered digital solutions. My experience and projects involve developing various information systems, including school information management systems, human resource information systems, point of sale systems, barangay complaint management systems, and other business applications.
               </p>
               <p>
                 My technical interests and experience include frontend development using React, JavaScript, TypeScript, HTML, and CSS; backend development using PHP and Node.js; database management using MySQL and SQLite; and integrating REST APIs and artificial intelligence into applications. I also explore modern development tools, deployment platforms, automation, and application security.
@@ -795,7 +761,7 @@ function App() {
         </section>
         <section className="resume-section">
           <h2>Selected Project Areas</h2>
-          <p>LGU procurement and supplier evaluation, school enrollment and scheduling, HR information systems, POS and inventory, campus lost-and-found, counseling appointments, and academic scheduling systems.</p>
+          <p>School enrollment and scheduling, HR information systems, POS and inventory, campus lost-and-found, counseling appointments, and academic scheduling systems.</p>
         </section>
       </article>
 

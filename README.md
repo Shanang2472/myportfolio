@@ -8,7 +8,7 @@ I am Steve De La Cruz, a Full-Stack Developer, technology enthusiast, and aspiri
 
 My journey in technology started with hands-on technical work, including television installation and repair, basic electronics, computer hardware setup and troubleshooting, and air-conditioning installation and maintenance. Over time, my interest grew beyond hardware and technical services, leading me into the world of software development and system engineering.
 
-I have developed an interest in building practical, scalable, and user-centered digital solutions. My experience and projects involve developing various information systems, including LGU Management Systems, Procurement and Supplier Evaluation Systems, School Information Management Systems, Human Resource Information Systems, Point of Sale Systems, Barangay Complaint Management Systems, and other business applications.
+I have developed an interest in building practical, scalable, and user-centered digital solutions. My experience and projects involve developing various information systems, including school information management systems, human resource information systems, point of sale systems, barangay complaint management systems, and other business applications.
 
 My technical interests and experience include frontend development using React, JavaScript, TypeScript, HTML, and CSS; backend development using PHP and Node.js; database management using MySQL and SQLite; and integrating REST APIs and artificial intelligence into applications. I also explore modern development tools, deployment platforms, automation, and application security.
 
