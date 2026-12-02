@@ -4,7 +4,7 @@ import {
   ArrowUpRight, BriefcaseBusiness, ChevronLeft, ChevronRight, Code2, Database,
   Download,   ExternalLink, Layers3, MapPin, Menu,
   Mail, Moon, Phone, ServerCog, Sun, X, CheckCircle2, Building2, GraduationCap,
-  ShoppingBag, ShieldCheck, Zap, Sparkles, Wrench
+  ShoppingBag, ShieldCheck, Zap, Sparkles, Wrench, Maximize2
 } from 'lucide-react'
 import {
   siCss, siExpress, siGit, siGithub, siGooglegemini, siHtml5,
@@ -118,8 +118,9 @@ function App() {
   const [activeSection, setActiveSection] = useState('home')
   const [filter, setFilter] = useState('All')
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
-  const [previewIndex, setPreviewIndex] = useState(0)
   const [modalPreviewIndex, setModalPreviewIndex] = useState(0)
+  const [fullscreenProject, setFullscreenProject] = useState<Project | null>(null)
+  const [fullscreenImageIndex, setFullscreenImageIndex] = useState(0)
   const [skillTab, setSkillTab] = useState(0)
   const [notice, setNotice] = useState('')
 
@@ -144,20 +145,32 @@ function App() {
   }, [])
 
   useEffect(() => {
-    document.body.style.overflow = selectedProject ? 'hidden' : ''
+    document.body.style.overflow = selectedProject || fullscreenProject ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
-  }, [selectedProject])
+  }, [selectedProject, fullscreenProject])
 
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      setPreviewIndex(current => current + 1)
-    }, 3200)
-    return () => window.clearInterval(interval)
-  }, [])
+    if (!fullscreenProject) return
+
+    const imageCount = fullscreenProject.previewImages?.length ?? 1
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setFullscreenProject(null)
+      if (event.key === 'ArrowRight') setFullscreenImageIndex(index => (index + 1) % imageCount)
+      if (event.key === 'ArrowLeft') setFullscreenImageIndex(index => (index - 1 + imageCount) % imageCount)
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [fullscreenProject])
 
   const openProject = (project: Project) => {
     setModalPreviewIndex(0)
     setSelectedProject(project)
+  }
+
+  const openProjectImage = (project: Project, index = 0) => {
+    setFullscreenImageIndex(index)
+    setFullscreenProject(project)
   }
 
   const handleContactSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -189,6 +202,7 @@ function App() {
   const navItems = ['Home', 'About', 'Skills', 'Experience', 'Projects', 'Services', 'Contact']
   const filters = ['All', 'Government', 'Education', 'Business']
   const filteredProjects = filter === 'All' ? projects : projects.filter(project => project.category === filter)
+  const fullscreenImages = fullscreenProject?.previewImages ?? []
 
   return (
     <div className="app-shell">
@@ -519,36 +533,44 @@ function App() {
                 >
                   <p className="eyebrow">{skills[skillTab].title}</p>
                   <h3>{skills[skillTab].title} toolkit</h3>
-                  <div className="tag-grid">
+                  <div className="table-scroll">
+                    <table className="portfolio-table skills-table">
+                      <thead><tr><th scope="col">No.</th><th scope="col">Technology</th></tr></thead>
+                      <tbody>
                     {skills[skillTab].items.map((item, index) => {
                       const technologyIcon = technologyIcons[item]
                       const CategoryIcon = skills[skillTab].icon
 
                       return (
-                        <motion.div
-                          className="technology-tag"
+                        <motion.tr
                           key={item}
-                          initial={{ opacity: 0, scale: 0.94, y: 8 }}
-                          animate={{ opacity: 1, scale: 1, y: 0 }}
+                          initial={{ opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: index * 0.03, duration: 0.3 }}
-                          whileHover={{ scale: 1.04, y: -2 }}
                         >
-                          <span
-                            className={`technology-logo ${technologyIcon ? 'has-brand-icon' : 'concept-icon'}`}
-                            style={technologyIcon ? { color: `#${technologyIcon.hex}` } : undefined}
-                          >
-                            {technologyIcon ? (
-                              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                                <path fill="currentColor" d={technologyIcon.path} />
-                              </svg>
-                            ) : (
-                              <CategoryIcon size={25} aria-hidden="true" />
-                            )}
-                          </span>
-                          <span className="technology-name">{item}</span>
-                        </motion.div>
+                          <td className="table-index">{String(index + 1).padStart(2, '0')}</td>
+                          <td>
+                            <span className="table-technology">
+                              <span
+                                className={`technology-logo ${technologyIcon ? 'has-brand-icon' : 'concept-icon'}`}
+                                style={technologyIcon ? { color: `#${technologyIcon.hex}` } : undefined}
+                              >
+                                {technologyIcon ? (
+                                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path fill="currentColor" d={technologyIcon.path} />
+                                  </svg>
+                                ) : (
+                                  <CategoryIcon size={18} aria-hidden="true" />
+                                )}
+                              </span>
+                              <span className="technology-name">{item}</span>
+                            </span>
+                          </td>
+                        </motion.tr>
                       )
                     })}
+                      </tbody>
+                    </table>
                   </div>
                 </motion.div>
               </AnimatePresence>
@@ -567,26 +589,19 @@ function App() {
             <p className="eyebrow">03 / JOURNEY</p>
             <h2>Professional experience.</h2>
           </motion.div>
-          <div className="timeline">
-            {experience.map(([year, title, text], index) => (
-              <motion.div
-                className="timeline-item"
-                key={year}
-                initial={{ opacity: 0, x: -18 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ delay: index * 0.045, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={{ x: 4 }}
-              >
-                <div className="timeline-year">{year}</div>
-                <motion.div
-                  className="timeline-dot"
-                  whileHover={{ scale: 1.4 }}
-                  transition={{ type: 'spring', stiffness: 400 }}
-                />
-                <div className="timeline-content"><h3>{title}</h3><p>{text}</p></div>
-              </motion.div>
-            ))}
+          <div className="table-scroll">
+            <table className="portfolio-table experience-table">
+              <thead><tr><th scope="col">Year</th><th scope="col">Experience</th><th scope="col">Focus</th></tr></thead>
+              <tbody>
+                {experience.map(([year, title, text]) => (
+                  <tr key={year}>
+                    <td className="table-index">{year}</td>
+                    <th scope="row">{title}</th>
+                    <td className="table-secondary">{text}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </section>
 
@@ -621,55 +636,56 @@ function App() {
               })}
             </div>
           </motion.div>
-          <motion.div className="project-grid" layout>
-            <AnimatePresence>
-              {filteredProjects.map((project, index) => (
-                <motion.article
-                  className="project-card"
-                  layout
-                  key={project.name}
-                  initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.92 }}
-                  transition={{ duration: 0.4, delay: index * 0.03 }}
-                  whileHover={{ y: -8 }}
-                >
-                  <button className="project-preview" onClick={() => openProject(project)} aria-label={`View ${project.name}`}>
-                    {project.previewImages && (
-                      <motion.img
-                        key={`${project.name}-${previewIndex}`}
-                        src={project.previewImages[previewIndex % project.previewImages.length]}
-                        alt={`${project.name} interface preview ${previewIndex % project.previewImages.length + 1}`}
-                        initial={{ opacity: 0, scale: 1.015 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.55 }}
-                      />
-                    )}
-                    {!project.previewImages && <img src={project.image} alt={`${project.name} interface`} />}
-                    {project.previewImages && (
-                      <>
-                        <div className="preview-counter" aria-hidden="true">
-                          {String((previewIndex % project.previewImages.length) + 1).padStart(2, '0')} / {String(project.previewImages.length).padStart(2, '0')}
+          <div className="table-scroll">
+            <table className="portfolio-table projects-table">
+              <thead>
+                <tr>
+                  <th scope="col">Project</th>
+                  <th scope="col">Domain</th>
+                  <th scope="col">Technology</th>
+                  <th scope="col">Status</th>
+                  <th scope="col"><span className="visually-hidden">Case study</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <AnimatePresence initial={false}>
+                  {filteredProjects.map((project, index) => (
+                    <motion.tr
+                      key={project.name}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.25, delay: index * 0.025 }}
+                    >
+                      <th scope="row">
+                        <div className="project-row-main">
+                          <button
+                            className="project-thumbnail-button"
+                            onClick={() => openProjectImage(project)}
+                            aria-label={`View ${project.name} image full screen`}
+                          >
+                            <img src={project.image} alt="" />
+                            <Maximize2 size={16} aria-hidden="true" />
+                          </button>
+                          <button className="project-row-button" onClick={() => openProject(project)}>
+                            <strong>{project.name}</strong><small>{project.description}</small>
+                          </button>
                         </div>
-                        <div className="preview-dots" aria-hidden="true">
-                          {project.previewImages.map((preview, dotIndex) => (
-                            <span key={preview} className={dotIndex === previewIndex % project.previewImages!.length ? 'active' : ''} />
-                          ))}
-                        </div>
-                      </>
-                    )}
-                    <span className="view-project">View case study <ArrowUpRight size={15} /></span>
-                  </button>
-                  <div className="project-info">
-                    <div className="project-meta"><span>{project.category}</span><small>{project.status}</small></div>
-                    <h3>{project.name}</h3>
-                    <p>{project.description}</p>
-                    <div className="project-tags">{project.technologies.slice(0, 4).map(tech => <span key={tech}>{tech}</span>)}</div>
-                  </div>
-                </motion.article>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+                      </th>
+                      <td><span className="table-category">{project.category}</span></td>
+                      <td><div className="project-tags">{project.technologies.slice(0, 4).map(tech => <span key={tech}>{tech}</span>)}</div></td>
+                      <td><span className="table-status">{project.status}</span></td>
+                      <td>
+                        <button className="table-action" onClick={() => openProject(project)} aria-label={`View ${project.name} case study`}>
+                          <ArrowUpRight size={17} />
+                        </button>
+                      </td>
+                    </motion.tr>
+                  ))}
+                </AnimatePresence>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <section id="services" className="section">
@@ -683,28 +699,19 @@ function App() {
             <p className="eyebrow">05 / SERVICES</p>
             <h2>How I can help.</h2>
           </motion.div>
-          <div className="services-grid">
-            {services.map(([title, text, Icon], index) => (
-              <motion.article
-                className="service-card"
-                key={title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ delay: index * 0.04, duration: 0.5 }}
-                whileHover={{ y: -6, scale: 1.02 }}
-              >
-                <div className="service-number">{String(index + 1).padStart(2, '0')}</div>
-                <motion.div
-                  whileHover={{ rotate: 10, scale: 1.15 }}
-                  transition={{ type: 'spring', stiffness: 350 }}
-                  style={{ display: 'inline-block' }}
-                >
-                  <Icon size={22} />
-                </motion.div>
-                <h3>{title}</h3><p>{text}</p>
-              </motion.article>
-            ))}
+          <div className="table-scroll">
+            <table className="portfolio-table services-table">
+              <thead><tr><th scope="col">No.</th><th scope="col">Service</th><th scope="col">What I do</th></tr></thead>
+              <tbody>
+                {services.map(([title, text, Icon], index) => (
+                  <tr key={title}>
+                    <td className="table-index">{String(index + 1).padStart(2, '0')}</td>
+                    <th scope="row"><span className="table-service"><Icon size={17} />{title}</span></th>
+                    <td className="table-secondary">{text}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </section>
 
@@ -719,8 +726,11 @@ function App() {
             <p className="eyebrow">06 / PROCESS</p>
             <h2>A structured way to build.</h2>
           </motion.div>
-          <div className="process-grid">
-            {[
+          <div className="table-scroll">
+            <table className="portfolio-table process-table">
+              <thead><tr><th scope="col">Step</th><th scope="col">Stage</th><th scope="col">Activity</th></tr></thead>
+              <tbody>
+                {[
               ['Discovery', 'Understand goals, problems, and requirements.'],
               ['Analysis', 'Study workflows, stakeholders, and data needs.'],
               ['Planning', 'Design the architecture, modules, and database.'],
@@ -729,19 +739,14 @@ function App() {
               ['Deployment', 'Configure production environments and release.'],
               ['Maintenance', 'Monitor, troubleshoot, and improve the system.'],
             ].map(([title, text], index) => (
-              <motion.div
-                className="process-step"
-                key={title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ delay: index * 0.05, duration: 0.5 }}
-                whileHover={{ y: -4 }}
-              >
-                <div>{String(index + 1).padStart(2, '0')}</div>
-                <h3>{title}</h3><p>{text}</p>
-              </motion.div>
-            ))}
+                  <tr key={title}>
+                    <td className="table-index">{String(index + 1).padStart(2, '0')}</td>
+                    <th scope="row">{title}</th>
+                    <td className="table-secondary">{text}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </section>
 
@@ -946,6 +951,16 @@ function App() {
                         key={modalPreviewIndex}
                         src={selectedProject.previewImages[modalPreviewIndex]}
                         alt={`${selectedProject.name} screenshot ${modalPreviewIndex + 1}`}
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => openProjectImage(selectedProject, modalPreviewIndex)}
+                        onKeyDown={event => {
+                          if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault()
+                            openProjectImage(selectedProject, modalPreviewIndex)
+                          }
+                        }}
+                        aria-label="Open screenshot full screen"
                         initial={{ opacity: 0, x: 18 }}
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: -18 }}
@@ -968,8 +983,8 @@ function App() {
                       <button
                         className={`gallery-image ${index === modalPreviewIndex ? 'active' : ''}`}
                         key={preview}
-                        onClick={() => setModalPreviewIndex(index)}
-                        aria-label={`Preview screenshot ${index + 1}`}
+                        onClick={() => openProjectImage(selectedProject, index)}
+                        aria-label={`View screenshot ${index + 1} full screen`}
                       >
                         <img src={preview} alt="" />
                         <span>{String(index + 1).padStart(2, '0')}</span>
@@ -978,7 +993,13 @@ function App() {
                   </div>
                 </div>
               )}
-              {!selectedProject.previewImages && <div className="modal-preview"><img src={selectedProject.image} alt={`${selectedProject.name} full interface`} /></div>}
+              {!selectedProject.previewImages && (
+                <div className="modal-preview">
+                  <button className="modal-image-button" onClick={() => openProjectImage(selectedProject)} aria-label="Open project image full screen">
+                    <img src={selectedProject.image} alt={`${selectedProject.name} interface`} />
+                  </button>
+                </div>
+              )}
               <div className="modal-grid">
                 <div><h3>Problem</h3><p>{selectedProject.problem}</p></div>
                 <div><h3>Solution</h3><p>{selectedProject.solution}</p></div>
@@ -989,6 +1010,51 @@ function App() {
               </div>
               <div className="modal-links"><button onClick={() => setNotice('Repository URL not added yet.')}><Code2 size={16} /> Repository placeholder</button><button onClick={() => setNotice('Live demo URL not added yet.')}><ExternalLink size={16} /> Live demo placeholder</button></div>
             </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {fullscreenProject && (
+          <motion.div
+            className="image-lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${fullscreenProject.name} image viewer`}
+            onMouseDown={event => {
+              if (event.target === event.currentTarget) setFullscreenProject(null)
+            }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <button className="icon-button lightbox-close" onClick={() => setFullscreenProject(null)} aria-label="Close full-screen image"><X /></button>
+            <p className="lightbox-caption">{fullscreenProject.name}</p>
+            <motion.img
+              key={`${fullscreenProject.name}-${fullscreenImageIndex}`}
+              className="lightbox-image"
+              src={fullscreenImages[fullscreenImageIndex] ?? fullscreenProject.image}
+              alt={`${fullscreenProject.name} screenshot ${fullscreenImageIndex + 1}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.2 }}
+            />
+            {fullscreenImages.length > 1 && (
+              <>
+                <button
+                  className="lightbox-arrow lightbox-prev"
+                  onClick={() => setFullscreenImageIndex(index => (index - 1 + fullscreenImages.length) % fullscreenImages.length)}
+                  aria-label="Previous screenshot"
+                ><ChevronLeft size={24} /></button>
+                <button
+                  className="lightbox-arrow lightbox-next"
+                  onClick={() => setFullscreenImageIndex(index => (index + 1) % fullscreenImages.length)}
+                  aria-label="Next screenshot"
+                ><ChevronRight size={24} /></button>
+                <span className="lightbox-counter">{fullscreenImageIndex + 1} / {fullscreenImages.length}</span>
+              </>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
