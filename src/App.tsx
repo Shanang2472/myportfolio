@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react'
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
 import {
   ArrowUpRight, BriefcaseBusiness, ChevronLeft, ChevronRight, Code2, Database,
@@ -30,6 +30,8 @@ import universalScheduler from './assets/universal-scheduler.PNG'
 import profileImage from './assets/profile.png'
 import resumePortrait from './assets/resume-1x1.png'
 import './App.css'
+
+const ChristmasExperience = lazy(() => import('./ChristmasExperience'))
 
 type Project = {
   name: string
@@ -206,6 +208,59 @@ function App() {
 
   return (
     <div className="app-shell">
+      <div className="holiday-atmosphere" aria-hidden="true">
+        <div className="holiday-lights">
+          {Array.from({ length: 22 }, (_, index) => <span key={index} />)}
+        </div>
+        <div className="holiday-snow">
+          {Array.from({ length: 28 }, (_, index) => (
+            <span
+              key={index}
+              style={{
+                left: `${(index * 37) % 100}%`,
+                animationDelay: `-${(index * 1.7) % 18}s`,
+                animationDuration: `${12 + (index % 9) * 1.8}s`,
+                opacity: 0.25 + (index % 5) * 0.1,
+                width: `${11 + (index % 5) * 3}px`,
+                height: `${11 + (index % 5) * 3}px`,
+              }}
+            >
+              <svg viewBox="0 0 100 100">
+                {Array.from({ length: 6 }, (_, arm) => (
+                  <g key={arm} transform={`rotate(${arm * 60} 50 50)`}>
+                    <path d="M50 50V8 M50 20 39 9 M50 20 61 9 M50 32 43 25 M50 32 57 25" />
+                  </g>
+                ))}
+              </svg>
+            </span>
+          ))}
+        </div>
+        <div className="holiday-firework holiday-firework-one" />
+        <div className="holiday-firework holiday-firework-two" />
+        <div className="holiday-firework holiday-firework-three" />
+        <div className="holiday-firework holiday-firework-four" />
+        <svg className="holiday-parol holiday-parol-one" viewBox="0 0 100 100">
+          <path d="M50 3 59 35 87 15 68 43 98 50 68 57 87 85 59 65 50 97 41 65 13 85 32 57 2 50 32 43 13 15 41 35Z" />
+          <path className="parol-inner-star" d="M50 30 55 44 70 50 55 56 50 71 45 56 30 50 45 44Z" />
+          <circle className="parol-center" cx="50" cy="50" r="7" />
+          <circle className="parol-jewel" cx="50" cy="14" r="2.5" />
+          <circle className="parol-jewel" cx="81" cy="50" r="2.5" />
+          <circle className="parol-jewel" cx="50" cy="86" r="2.5" />
+          <circle className="parol-jewel" cx="19" cy="50" r="2.5" />
+        </svg>
+        <svg className="holiday-parol holiday-parol-two" viewBox="0 0 100 100">
+          <path d="M50 3 59 35 87 15 68 43 98 50 68 57 87 85 59 65 50 97 41 65 13 85 32 57 2 50 32 43 13 15 41 35Z" />
+          <path className="parol-inner-star" d="M50 30 55 44 70 50 55 56 50 71 45 56 30 50 45 44Z" />
+          <circle className="parol-center" cx="50" cy="50" r="7" />
+          <circle className="parol-jewel" cx="50" cy="14" r="2.5" />
+          <circle className="parol-jewel" cx="81" cy="50" r="2.5" />
+          <circle className="parol-jewel" cx="50" cy="86" r="2.5" />
+          <circle className="parol-jewel" cx="19" cy="50" r="2.5" />
+        </svg>
+      </div>
+      <Suspense fallback={null}>
+        <ChristmasExperience background />
+      </Suspense>
       <motion.div className="scroll-progress" style={{ scaleX }} />
       <header className="navbar">
         <motion.button
@@ -863,6 +918,45 @@ function App() {
           <span>SDC</span>
         </motion.button>
         <p>Turning ideas into systems.</p>
+        <div className="holiday-footer-decor" aria-hidden="true">
+          <svg className="holiday-decor-item holiday-tree" viewBox="0 0 40 48">
+            <path className="tree-topper" d="m20 1 2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7Z" />
+            <path className="tree-branch" d="m20 9-9 12h5L7 32h8l-5 8h20l-5-8h8l-9-11h5Z" />
+            <path className="tree-trunk" d="M17 39h6v7h-6z" />
+            <circle className="tree-bauble" cx="20" cy="19" r="1.5" />
+            <circle className="tree-bauble tree-bauble-red" cx="15" cy="29" r="1.5" />
+            <circle className="tree-bauble" cx="25" cy="33" r="1.5" />
+          </svg>
+          <svg className="holiday-decor-item holiday-wreath" viewBox="0 0 48 48">
+            <circle className="wreath-base" cx="24" cy="24" r="16" />
+            {Array.from({ length: 12 }, (_, index) => (
+              <ellipse
+                key={index}
+                className="wreath-leaf"
+                cx="24"
+                cy="8"
+                rx="3"
+                ry="7"
+                transform={`rotate(${index * 30} 24 24)`}
+              />
+            ))}
+            <circle className="wreath-berry" cx="35" cy="17" r="2" />
+            <circle className="wreath-berry" cx="37" cy="21" r="2" />
+            <path className="wreath-bow" d="m35 12 5-4-1 6 4 2-6 1m-2-5-5-4 1 6-4 2 6 1" />
+          </svg>
+          <svg className="holiday-decor-item holiday-candy-cane" viewBox="0 0 32 48">
+            <defs><clipPath id="candy-cane-clip"><path d="M7 45V16a9 9 0 0 1 18 0v5" /></clipPath></defs>
+            <path className="cane-outline" d="M7 45V16a9 9 0 0 1 18 0v5" />
+            <path className="cane-stripes" d="M3 26 15 14M3 39l22-22M9 49l18-18M15 52l14-14" clipPath="url(#candy-cane-clip)" />
+          </svg>
+          <svg className="holiday-decor-item holiday-gift" viewBox="0 0 48 44">
+            <path className="gift-box" d="M5 18h38v24H5z" />
+            <path className="gift-lid" d="M3 13h42v8H3z" />
+            <path className="gift-ribbon" d="M21 13h6v29h-6z" />
+            <path className="gift-bow" d="M24 13c-13 0-15-10-8-10 5 0 8 6 8 10Zm0 0c13 0 15-10 8-10-5 0-8 6-8 10Z" />
+            <path className="gift-bow-knot" d="M22 11h4v4h-4z" />
+          </svg>
+        </div>
         <motion.button
           className="back-top"
           onClick={() => scrollTo('home')}
