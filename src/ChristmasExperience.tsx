@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import {
-  Flame, Maximize2, Minus, Music2, Plus, RotateCcw, Snowflake,
+  Flame, Maximize2, Minus, Music2, Pause, Play, Plus, RotateCcw, Snowflake,
+  X,
   Sparkles, TreePine, Volume2,
 } from 'lucide-react'
 import christmasMusic from '../Christmas Cheer.mp3'
@@ -16,13 +18,6 @@ type SceneSettings = {
   lightsOn: boolean
   snowOn: boolean
   fireOn: boolean
-}
-
-type FireworkBurst = {
-  points: THREE.Points<THREE.BufferGeometry, THREE.PointsMaterial>
-  velocities: THREE.Vector3[]
-  age: number
-  lifetime: number
 }
 
 function makeNoiseTexture(): THREE.CanvasTexture {
@@ -477,41 +472,6 @@ function createRoom(scene: THREE.Scene): { fire: THREE.Group; fireLight: THREE.P
   return { fire, fireLight }
 }
 
-function makeBurst(scene: THREE.Scene, bursts: FireworkBurst[]): void {
-  const count = 220
-  const positions = new Float32Array(count * 3)
-  const colors = new Float32Array(count * 3)
-  const color = new THREE.Color()
-  const baseHue = Math.random()
-  const velocities: THREE.Vector3[] = []
-  const center = new THREE.Vector3((Math.random() - 0.5) * 7, 3.8 + Math.random() * 2.8, -5.7)
-  for (let index = 0; index < count; index += 1) {
-    positions[index * 3] = center.x
-    positions[index * 3 + 1] = center.y
-    positions[index * 3 + 2] = center.z
-    const direction = new THREE.Vector3(Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random() * 0.5 + 0.2).normalize()
-    velocities.push(direction.multiplyScalar(1.2 + Math.random() * 3))
-    color.setHSL((baseHue + Math.random() * 0.18) % 1, 0.92, 0.55 + Math.random() * 0.25)
-    colors[index * 3] = color.r
-    colors[index * 3 + 1] = color.g
-    colors[index * 3 + 2] = color.b
-  }
-  const geometry = new THREE.BufferGeometry()
-  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
-  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3))
-  const material = new THREE.PointsMaterial({
-    size: 0.085,
-    vertexColors: true,
-    transparent: true,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-    sizeAttenuation: true,
-  })
-  const points = new THREE.Points(geometry, material)
-  scene.add(points)
-  bursts.push({ points, velocities, age: 0, lifetime: 2.1 })
-}
-
 type ChristmasExperienceProps = {
   background?: boolean
 }
@@ -519,13 +479,14 @@ type ChristmasExperienceProps = {
 function ChristmasExperience({ background = false }: ChristmasExperienceProps) {
   const viewportRef = useRef<HTMLDivElement>(null)
   const musicRef = useRef<HTMLAudioElement>(null)
-  const triggerFireworksRef = useRef<() => void>(() => undefined)
   const settingsRef = useRef<SceneSettings>({ lightsOn: true, snowOn: true, fireOn: true })
   const zoomRef = useRef(1)
   const [lightsOn, setLightsOn] = useState(true)
   const [snowOn, setSnowOn] = useState(true)
   const [fireOn, setFireOn] = useState(true)
   const [musicOn, setMusicOn] = useState(false)
+  const [musicPlayerOpen, setMusicPlayerOpen] = useState(true)
+  const [musicError, setMusicError] = useState('')
   const [controlsOpen, setControlsOpen] = useState(false)
   const [zoom, setZoom] = useState(1)
 
@@ -547,13 +508,16 @@ function ChristmasExperience({ background = false }: ChristmasExperienceProps) {
     if (!audio.paused) {
       audio.pause()
       setMusicOn(false)
+      setMusicError('')
       return
     }
     try {
       await audio.play()
       setMusicOn(true)
+      setMusicError('')
     } catch (error) {
       console.error('Unable to play Christmas music.', error)
+      setMusicError('Music could not be played. Please try again.')
     }
   }, [])
   const updateZoom = useCallback((amount: number) => {
@@ -666,9 +630,6 @@ function ChristmasExperience({ background = false }: ChristmasExperienceProps) {
     const sparkles = new THREE.Points(sparkleGeometry, sparkleMaterial)
     scene.add(sparkles)
 
-    const bursts: FireworkBurst[] = []
-    triggerFireworksRef.current = () => makeBurst(scene, bursts)
-    let nextAutoFirework = 17 + Math.random() * 12
     const timer = new THREE.Timer()
     timer.connect(document)
     let frameId = 0
@@ -733,7 +694,9 @@ function ChristmasExperience({ background = false }: ChristmasExperienceProps) {
       renderer.domElement.addEventListener('pointerup', endPointer)
       renderer.domElement.addEventListener('pointercancel', endPointer)
     }
-    renderer.domElement.addEventListener('wheel', onWheel, { passive: false })
+    if (!background) {
+      renderer.domElement.addEventListener('wheel', onWheel, { passive: false })
+    }
     renderer.domElement.addEventListener('keydown', onKeyDown)
 
     const animate = () => {
@@ -773,10 +736,6 @@ function ChristmasExperience({ background = false }: ChristmasExperienceProps) {
       snow.visible = settings.snowOn
       sparkles.rotation.y = elapsed * 0.025
       sparklesMaterialUpdate(sparkleMaterial, elapsed)
-      if (elapsed >= nextAutoFirework) {
-        makeBurst(scene, bursts)
-        nextAutoFirework = elapsed + 24 + Math.random() * 18
-      }
       fire.visible = settings.fireOn
       fireLight.intensity = settings.fireOn ? 14 + Math.sin(elapsed * 13) * 2 + Math.random() * 2 : 0
       fire.children.forEach((flame) => {
@@ -790,27 +749,6 @@ function ChristmasExperience({ background = false }: ChristmasExperienceProps) {
       camera.position.x = THREE.MathUtils.damp(camera.position.x, 0, 3, delta)
       camera.lookAt(cameraTarget)
 
-      for (let index = bursts.length - 1; index >= 0; index -= 1) {
-        const burst = bursts[index]
-        burst.age += delta
-        const attr = burst.points.geometry.attributes.position as THREE.BufferAttribute
-        for (let particle = 0; particle < burst.velocities.length; particle += 1) {
-          const velocity = burst.velocities[particle]
-          const offset = particle * 3
-          attr.array[offset] += velocity.x * delta
-          attr.array[offset + 1] += velocity.y * delta
-          attr.array[offset + 2] += velocity.z * delta
-          velocity.y -= delta * 1.5
-        }
-        attr.needsUpdate = true
-        burst.points.material.opacity = Math.max(0, 1 - burst.age / burst.lifetime)
-        if (burst.age >= burst.lifetime) {
-          scene.remove(burst.points)
-          burst.points.geometry.dispose()
-          burst.points.material.dispose()
-          bursts.splice(index, 1)
-        }
-      }
       renderer.render(scene, camera)
     }
     animate()
@@ -830,13 +768,10 @@ function ChristmasExperience({ background = false }: ChristmasExperienceProps) {
         renderer.domElement.removeEventListener('pointerup', endPointer)
         renderer.domElement.removeEventListener('pointercancel', endPointer)
       }
-      renderer.domElement.removeEventListener('wheel', onWheel)
+      if (!background) {
+        renderer.domElement.removeEventListener('wheel', onWheel)
+      }
       renderer.domElement.removeEventListener('keydown', onKeyDown)
-      triggerFireworksRef.current = () => undefined
-      bursts.forEach(({ points }) => {
-        points.geometry.dispose()
-        points.material.dispose()
-      })
       scene.traverse((object) => {
         if (object instanceof THREE.Mesh || object instanceof THREE.Points) {
           object.geometry.dispose()
@@ -860,6 +795,51 @@ function ChristmasExperience({ background = false }: ChristmasExperienceProps) {
       aria-label="Interactive Christmas living room background"
     >
       <audio ref={musicRef} src={christmasMusic} loop preload="none" />
+      {background && createPortal(
+        musicPlayerOpen ? (
+          <section className="scene-music-player" aria-label="Christmas background music player">
+            <div className="scene-music-track">
+              <span className={`scene-music-icon ${musicOn ? 'is-playing' : ''}`}>
+                {musicOn ? <Volume2 size={18} /> : <Music2 size={18} />}
+              </span>
+              <div className="scene-music-info">
+                <strong>Christmas Cheer</strong>
+                <span>{musicError || (musicOn ? 'Now playing' : 'Holiday background music')}</span>
+              </div>
+            </div>
+            <div className="scene-music-actions">
+              <button
+                className="scene-music-play"
+                onClick={toggleMusic}
+                aria-label={musicOn ? 'Pause Christmas background music' : 'Play Christmas background music'}
+                aria-pressed={musicOn}
+              >
+                {musicOn ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" />}
+                <span>{musicOn ? 'Pause' : 'Play'}</span>
+              </button>
+              <button
+                className="scene-music-hide"
+                onClick={() => setMusicPlayerOpen(false)}
+                aria-label="Hide music player"
+                title="Hide music player"
+              >
+                <X size={15} />
+              </button>
+            </div>
+          </section>
+        ) : (
+          <button
+            className={`scene-music-show ${musicOn ? 'is-active' : ''}`}
+            onClick={() => setMusicPlayerOpen(true)}
+            aria-label="Show Christmas music player"
+            aria-expanded={false}
+            title="Show Christmas music player"
+          >
+            {musicOn ? <Volume2 size={19} /> : <Music2 size={19} />}
+          </button>
+        ),
+        document.body,
+      )}
       <div className="scene-viewport" ref={viewportRef} />
       <div className="scene-vignette" aria-hidden="true" />
       <header className="scene-header">
@@ -885,9 +865,6 @@ function ChristmasExperience({ background = false }: ChristmasExperienceProps) {
             <button className={`scene-control ${snowOn ? 'is-active' : ''}`} onClick={toggleSnow} aria-pressed={snowOn}>
               <Snowflake size={17} /><span>Snowfall</span><i className="control-state">{snowOn ? 'ON' : 'OFF'}</i>
             </button>
-            <button className="scene-control" onClick={() => triggerFireworksRef.current()}>
-              <Sparkles size={17} /><span>Fireworks</span><i className="control-action">BURST</i>
-            </button>
             <button className={`scene-control ${fireOn ? 'is-active' : ''}`} onClick={toggleFire} aria-pressed={fireOn}>
               <Flame size={17} /><span>Fireplace</span><i className="control-state">{fireOn ? 'ON' : 'OFF'}</i>
             </button>
@@ -904,15 +881,17 @@ function ChristmasExperience({ background = false }: ChristmasExperienceProps) {
         </>
       )}
       {background && (
-        <button
-          className="scene-controls-toggle"
-          onClick={() => setControlsOpen((current) => !current)}
-          aria-label={controlsOpen ? 'Close Christmas scene controls' : 'Open Christmas scene controls'}
-          aria-expanded={controlsOpen}
-          title="Christmas scene controls"
-        >
-          <TreePine size={19} />
-        </button>
+        <>
+          <button
+            className="scene-controls-toggle"
+            onClick={() => setControlsOpen((current) => !current)}
+            aria-label={controlsOpen ? 'Close Christmas scene controls' : 'Open Christmas scene controls'}
+            aria-expanded={controlsOpen}
+            title="Christmas scene controls"
+          >
+            <TreePine size={19} />
+          </button>
+        </>
       )}
       <div className="scene-signature"><span>SEASON OF</span><strong>WONDER</strong><i>✦</i></div>
       <div className="scene-credit"><span /> SOUND ON FOR A LITTLE MORE MAGIC</div>

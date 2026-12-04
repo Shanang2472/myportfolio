@@ -304,10 +304,10 @@
   justify-content: center;
   padding: 7px 0 1px;
 }
-.scene-controls-toggle {
+.scene-controls-toggle,
+.scene-music-show {
   position: absolute;
   z-index: 5;
-  right: 22px;
   bottom: 22px;
   width: 44px;
   height: 44px;
@@ -322,7 +322,84 @@
   pointer-events: auto;
   transition: transform .2s ease, background .2s ease;
 }
-.scene-controls-toggle:hover { transform: translateY(-2px); background: rgba(31, 47, 37, .95); }
+.scene-controls-toggle { right: 22px; }
+.scene-music-show {
+  position: fixed;
+  z-index: 90;
+  right: 78px;
+}
+.scene-controls-toggle:hover,
+.scene-music-show:hover { transform: translateY(-2px); background: rgba(31, 47, 37, .95); }
+.scene-music-show.is-active { border-color: #dfbd78; color: #f2d594; background: rgba(172, 129, 58, .2); }
+.scene-music-player {
+  position: fixed;
+  z-index: 90;
+  right: 78px;
+  bottom: 22px;
+  width: min(300px, calc(100vw - 120px));
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 11px 10px 13px;
+  border: 1px solid rgba(224, 205, 166, .3);
+  border-radius: 15px;
+  color: #f4ead5;
+  background: rgba(9, 15, 16, .9);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .34), 0 0 24px rgba(230, 196, 107, .1);
+  backdrop-filter: blur(14px);
+  pointer-events: auto;
+}
+.scene-music-track { min-width: 0; display: flex; align-items: center; gap: 10px; }
+.scene-music-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(224, 205, 166, .2);
+  border-radius: 11px;
+  color: #dfc58e;
+  background: rgba(224, 205, 166, .08);
+}
+.scene-music-icon.is-playing { color: #f2d594; background: rgba(172, 129, 58, .2); }
+.scene-music-info { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.scene-music-info strong {
+  overflow: hidden;
+  color: #f4ead5;
+  font-size: 11px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.scene-music-info > span {
+  overflow: hidden;
+  color: rgba(240, 233, 217, .58);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.scene-music-actions { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; }
+.scene-music-play,
+.scene-music-hide {
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(224, 205, 166, .24);
+  border-radius: 10px;
+  color: #f2d594;
+  background: rgba(224, 205, 166, .08);
+  transition: background .2s ease, border-color .2s ease;
+}
+.scene-music-play { min-width: 68px; gap: 5px; padding: 0 9px; font-size: 10px; font-weight: 700; }
+.scene-music-hide { width: 30px; padding: 0; color: rgba(240, 233, 217, .65); }
+.scene-music-play:hover,
+.scene-music-hide:hover { border-color: #dfbd78; background: rgba(172, 129, 58, .2); }
+.scene-music-play:focus-visible,
+.scene-music-hide:focus-visible,
+.scene-music-show:focus-visible { outline: 2px solid #e8c77e; outline-offset: 3px; }
 @media (max-width: 800px) {
   .scene-copy { top: 22%; left: 7vw; width: 45vw; transform: none; }
   .scene-copy h1 { font-size: clamp(40px, 8vw, 62px); }
@@ -359,9 +436,24 @@
   .scene-zoom button { width: 29px; height: 29px; }
   .scene-credit { display: none; }
   .page-background .scene-controls { right: 14px; bottom: 70px; width: min(220px, calc(100vw - 28px)); }
-  .scene-controls-toggle { right: 14px; bottom: 14px; }
+  .scene-controls-toggle { right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); }
+  .scene-music-show { right: 68px; bottom: max(14px, env(safe-area-inset-bottom)); }
+  .scene-music-player {
+    right: 68px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    width: min(300px, calc(100vw - 102px));
+    gap: 7px;
+    padding: 9px;
+  }
+  .scene-music-track { gap: 7px; }
+  .scene-music-icon { width: 32px; height: 32px; }
+  .scene-music-play { min-width: 58px; padding: 0 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .scene-control,
-  .scene-icon-button { transition: none; }
+  .scene-icon-button,
+  .scene-controls-toggle,
+  .scene-music-show,
+  .scene-music-play,
+  .scene-music-hide { transition: none; }
 }

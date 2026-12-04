@@ -27,7 +27,7 @@ import occhris from './assets/occhris.PNG'
 import schoolEnrollment from './assets/school-enrollment.PNG'
 import silangPos from './assets/silang-pos.PNG'
 import universalScheduler from './assets/universal-scheduler.PNG'
-import profileImage from './assets/profile.png'
+import profileImage from './assets/profile-transparent.png'
 import resumePortrait from './assets/resume-1x1.png'
 import './App.css'
 
@@ -113,6 +113,83 @@ const services = [
   ['AI-Powered Features', 'Practical chatbot and AI integration for automated workflows.', Zap],
   ['Support and Maintenance', 'Troubleshooting, improvements, deployment assistance, and ongoing care.', ShieldCheck],
 ] as const
+
+const getNextHoliday = (now: Date, month: number, day: number) => {
+  const target = new Date(now.getFullYear(), month, day)
+  if (target.getTime() <= now.getTime()) target.setFullYear(target.getFullYear() + 1)
+  return target
+}
+
+function HolidayCountdown() {
+  const [now, setNow] = useState(() => Date.now())
+
+  useEffect(() => {
+    const interval = window.setInterval(() => setNow(Date.now()), 1000)
+    return () => window.clearInterval(interval)
+  }, [])
+
+  const currentDate = new Date(now)
+  const holidays = [
+    { label: 'Pasko', month: 11, day: 25 },
+    { label: 'Bagong Taon', month: 0, day: 1 },
+  ]
+
+  return (
+    <section className="holiday-countdown" aria-labelledby="holiday-countdown-title">
+      <div className="holiday-countdown-heading">
+        <p className="eyebrow"><span /> THE HOLIDAY SEASON</p>
+        <h2 id="holiday-countdown-title">Bilang na lang<span>...</span></h2>
+        <p className="holiday-countdown-subtitle">Malapit na ang mga espesyal na araw</p>
+      </div>
+      <div className="holiday-countdown-cards">
+        {holidays.map(({ label, month, day }) => {
+          const target = getNextHoliday(currentDate, month, day)
+          const totalSeconds = Math.max(0, Math.floor((target.getTime() - now) / 1000))
+          const remainingDays = Math.floor(totalSeconds / 86400)
+          const showFullCountdown = label === 'Bagong Taon'
+          const units = [
+            { label: 'araw', value: Math.floor(totalSeconds / 86400) },
+            { label: 'oras', value: Math.floor((totalSeconds % 86400) / 3600) },
+            { label: 'minuto', value: Math.floor((totalSeconds % 3600) / 60) },
+            { label: 'segundo', value: totalSeconds % 60 },
+          ]
+
+          return (
+            <div className={`holiday-countdown-card ${showFullCountdown ? 'is-new-year' : 'is-christmas'}`} key={label}>
+              <div className="holiday-countdown-card-heading">
+                <h3>{label}</h3>
+                <span>{month === 11 ? 'DEC 25' : 'JAN 01'}</span>
+              </div>
+              {showFullCountdown ? (
+                <div
+                  className="holiday-countdown-units"
+                  role="timer"
+                  aria-label={`${label}: ${units.map(({ value, label: unit }) => `${value} ${unit}`).join(', ')}`}
+                >
+                  {units.map(({ label: unit, value }) => (
+                    <div className="holiday-countdown-unit" key={unit} aria-hidden="true">
+                      <span>{String(value).padStart(2, '0')}</span>
+                      <small>{unit}</small>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div
+                  className="holiday-days-only"
+                  role="timer"
+                  aria-label={`${label}: ${remainingDays} araw`}
+                >
+                  <strong>{String(remainingDays).padStart(2, '0')}</strong>
+                  <span>araw na lang</span>
+                </div>
+              )}
+            </div>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
 
 function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark')
@@ -235,10 +312,6 @@ function App() {
             </span>
           ))}
         </div>
-        <div className="holiday-firework holiday-firework-one" />
-        <div className="holiday-firework holiday-firework-two" />
-        <div className="holiday-firework holiday-firework-three" />
-        <div className="holiday-firework holiday-firework-four" />
         <svg className="holiday-parol holiday-parol-one" viewBox="0 0 100 100">
           <path d="M50 3 59 35 87 15 68 43 98 50 68 57 87 85 59 65 50 97 41 65 13 85 32 57 2 50 32 43 13 15 41 35Z" />
           <path className="parol-inner-star" d="M50 30 55 44 70 50 55 56 50 71 45 56 30 50 45 44Z" />
@@ -436,6 +509,8 @@ function App() {
             </div>
           </motion.div>
         </section>
+
+        <HolidayCountdown />
 
         <div className="tech-marquee" aria-hidden="true">
           <div className="tech-marquee-track">
