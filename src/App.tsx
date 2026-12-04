@@ -298,8 +298,8 @@ function App() {
                 animationDelay: `-${(index * 1.7) % 18}s`,
                 animationDuration: `${12 + (index % 9) * 1.8}s`,
                 opacity: 0.25 + (index % 5) * 0.1,
-                width: `${11 + (index % 5) * 3}px`,
-                height: `${11 + (index % 5) * 3}px`,
+                width: `${index % 7 === 0 ? 34 + (index % 3) * 5 : 12 + (index % 4) * 4}px`,
+                height: `${index % 7 === 0 ? 34 + (index % 3) * 5 : 12 + (index % 4) * 4}px`,
               }}
             >
               <svg viewBox="0 0 100 100">

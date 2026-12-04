@@ -1383,15 +1383,18 @@ body {
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 0 2px rgba(255, 255, 255, .65));
+  filter: drop-shadow(0 0 3px rgba(117, 196, 255, .72));
 }
 .holiday-snow svg path {
   fill: none;
-  stroke: #fffdf5;
+  stroke: #c9edff;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 4.5;
+  stroke-width: 5;
 }
+.holiday-snow span:nth-child(3n) svg path { stroke: #8ed3ff; }
+.holiday-snow span:nth-child(5n) svg path { stroke: #e2f7ff; }
+.holiday-snow span:nth-child(7n) svg { filter: drop-shadow(0 0 7px rgba(91, 178, 255, .9)); }
 .holiday-snow span:nth-child(4n) { filter: blur(.25px); }
 .holiday-snow span:nth-child(5n) { filter: blur(.65px); }
 .holiday-parol {
