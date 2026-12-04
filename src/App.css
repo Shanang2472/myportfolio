@@ -190,10 +190,18 @@ footer p { color: var(--muted); font-size: 13px; }
 
 @media print {
   @page { size: A4; margin: 14mm; }
-  body { background: #fff !important; color: #172033; }
-  .navbar, main, footer, .modal-backdrop, .toast { display: none !important; }
+  html,
+  body,
+  .app-shell { background: #fff !important; background-image: none !important; color: #172033; }
+  html,
+  body { min-height: 100%; }
+  .app-shell::before,
+  .app-shell::after { display: none !important; }
+  .navbar, main, footer, .modal-backdrop, .toast,
+  .holiday-atmosphere, .christmas-experience, .scene-music-player,
+  .scene-controls, .scene-vignette { display: none !important; }
   .app-shell { overflow: visible; }
-  .resume-print { display: block; color: #172033; font-family: Arial, "Segoe UI", sans-serif; }
+  .resume-print { display: block; width: 100%; background: #fff; color: #172033; font-family: Arial, "Segoe UI", sans-serif; }
   .resume-header { display: flex; align-items: center; gap: 14px; border-bottom: 2px solid #1f5d99; padding-bottom: 12px; margin-bottom: 16px; }
   .resume-photo { width: 86px; height: 86px; object-fit: cover; object-position: center 22%; border: 1px solid #cbd5e1; }
   .resume-header-copy { flex: 1; }
