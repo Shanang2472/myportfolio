@@ -183,7 +183,7 @@ footer p { color: var(--muted); font-size: 13px; }
 .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 24px; }
 .modal-grid h3 { margin: 0 0 8px; }.modal-grid p { color: var(--muted); line-height: 1.65; }
 .modal-grid ul { list-style: none; padding: 0; margin: 0; }.modal-grid li { display: flex; align-items: center; gap: 7px; margin: 8px 0; color: var(--muted); font-size: 13px; }.modal-grid li svg { color: var(--accent); }
-.modal-links { display: flex; gap: 8px; margin-top: 28px; }.modal-links button { height: 40px; display: flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-2); color: var(--text); }
+.modal-links { display: flex; gap: 8px; margin-top: 28px; }.modal-links button, .modal-links a { height: 40px; display: flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-2); color: var(--text); padding: 0 12px; text-decoration: none; cursor: pointer; }
 .toast { position: fixed; z-index: 120; right: 20px; bottom: 20px; max-width: 420px; min-height: 48px; display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px 10px 16px; background: var(--text); color: var(--bg); box-shadow: 0 14px 50px rgba(0,0,0,.28); }
 .contact-details a { color: var(--text); text-decoration: none; }
 .resume-print { display: none; }
@@ -246,7 +246,7 @@ footer p { color: var(--muted); font-size: 13px; }
   .project-filters button { flex: 0 0 auto; min-height: 40px; }
   .education-history { grid-template-columns: minmax(0, 1fr); }
   .project-modal { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); padding-bottom: max(28px, env(safe-area-inset-bottom)); }
-  .modal-links button { justify-content: center; min-height: 44px; }
+  .modal-links button, .modal-links a { justify-content: center; min-height: 44px; }
   .toast { max-width: none; }
 }
 @media (hover: none) {

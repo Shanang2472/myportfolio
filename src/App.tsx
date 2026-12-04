@@ -45,13 +45,14 @@ type Project = {
   status: 'Active development' | 'Completed concept' | 'In development'
   image: string
   previewImages?: string[]
+  repositoryUrl?: string
 }
 
 const projects: Project[] = [
   { name: 'E-Kunsulta Guidance Counseling System', category: 'Education', description: 'An appointment platform for student counseling requests and counselor availability.', problem: 'Appointment requests and status updates need a consistent, accessible process.', solution: 'Create a web-based scheduling workflow for booking, approval, and monitoring.', features: ['Appointment booking', 'Counselor availability', 'Approval workflow', 'Rescheduling', 'Cancellation', 'Status monitoring'], technologies: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript'], role: 'Web development and database implementation', status: 'Completed concept', image: ekunsulta },
   { name: 'FindMyItem Lost and Found Portal', category: 'Government', description: 'A campus lost-and-found portal for reporting, locating, claiming, and recovering belongings.', problem: 'Lost items are difficult to record and match with their rightful owners.', solution: 'Centralize lost and found reports with location hotspots, QR stickers, claims, and recovery analytics.', features: ['Lost item reports', 'Found item registration', 'Claim management', 'QR stickers', 'Campus hotspot map', 'Recovery tracking'], technologies: ['React', 'TypeScript', 'Node.js', 'Database'], role: 'System design and full-stack development', status: 'In development', image: findMyItemDashboard, previewImages: [findMyItemDashboard, findMyItemLostItems, findMyItemFoundItems, findMyItemReportLost, findMyItemReportFound, findMyItemMyClaims, findMyItemQrScan, findMyItemHonorRoll, findMyItemMyQr] },
   { name: 'OCC HR Information System', category: 'Government', description: 'A human resources platform for employee records, attendance, contracts, leave, payroll, and performance.', problem: 'HR records and organizational analytics are commonly managed through separate processes.', solution: 'Bring core HR operations into role-based dashboards with reporting and document workflows.', features: ['Employee records', 'Contracts', 'Attendance', 'Leave management', 'Performance', 'Payroll'], technologies: ['React', 'TypeScript', 'Node.js', 'Database'], role: 'Full-stack development and system integration', status: 'In development', image: occhris },
-  { name: 'School Enrollment and Scheduling System', category: 'Education', description: 'A school enrollment platform for students, grade levels, sections, teachers, and academic setup.', problem: 'Enrollment records and section capacity are difficult to manage across academic terms.', solution: 'Centralize the school year setup, student entry, sections, teaching loads, and enrollment operations.', features: ['Student enrollment', 'Grade levels', 'Sections', 'Teacher management', 'Teaching load', 'Enrollment reports'], technologies: ['React', 'TypeScript', 'PHP', 'Node.js', 'MySQL'], role: 'System analysis and full-stack development', status: 'In development', image: schoolEnrollment },
+  { name: 'School Enrollment and Scheduling System', category: 'Education', description: 'A school enrollment platform for students, grade levels, sections, teachers, and academic setup.', problem: 'Enrollment records and section capacity are difficult to manage across academic terms.', solution: 'Centralize the school year setup, student entry, sections, teaching loads, and enrollment operations.', features: ['Student enrollment', 'Grade levels', 'Sections', 'Teacher management', 'Teaching load', 'Enrollment reports'], technologies: ['React', 'TypeScript', 'PHP', 'Node.js', 'MySQL'], role: 'System analysis and full-stack development', status: 'In development', image: schoolEnrollment, repositoryUrl: 'https://github.com/Shanang2472/School-Enrollment-system-scheduler.git' },
   { name: 'Silang Mart POS and Inventory', category: 'Business', description: 'A retail and wholesale platform for POS transactions, inventory, warehouses, and logistics.', problem: 'Businesses need accurate stock records and a reliable transaction history.', solution: 'Combine point-of-sale workflows with inventory monitoring, procurement, and delivery operations.', features: ['POS transactions', 'Inventory monitoring', 'Wholesale pricing', 'Products', 'Warehouse', 'Dispatch tracking'], technologies: ['React', 'Node.js', 'MySQL'], role: 'Application development and database integration', status: 'In development', image: silangPos },
   { name: 'Universal AI Academic Scheduler', category: 'Education', description: 'A three-term academic scheduling system for rooms, faculty workloads, sections, and conflict detection.', problem: 'Academic schedules are complex and vulnerable to room, teacher, and time conflicts.', solution: 'Provide a data-driven scheduling grid with AI-guided evaluation and workload constraints.', features: ['Timetable generation', 'Room allocation', 'Teacher workloads', 'Conflict detection', 'Term calendars', 'AI copilot'], technologies: ['React', 'TypeScript', 'Node.js', 'AI Integration'], role: 'System design and application development', status: 'In development', image: universalScheduler },
 ]
@@ -1177,7 +1178,16 @@ function App() {
                 <div><h3>Key features</h3><ul>{selectedProject.features.map(feature => <li key={feature}><CheckCircle2 size={14} /> {feature}</li>)}</ul></div>
                 <div><h3>My role</h3><p>{selectedProject.role}</p><h3>Technology stack</h3><div className="project-tags">{selectedProject.technologies.map(tech => <span key={tech}>{tech}</span>)}</div></div>
               </div>
-              <div className="modal-links"><button onClick={() => setNotice('Repository URL not added yet.')}><Code2 size={16} /> Repository placeholder</button><button onClick={() => setNotice('Live demo URL not added yet.')}><ExternalLink size={16} /> Live demo placeholder</button></div>
+              <div className="modal-links">
+                {selectedProject.repositoryUrl ? (
+                  <a href={selectedProject.repositoryUrl} target="_blank" rel="noreferrer">
+                    <Code2 size={16} /> View repository
+                  </a>
+                ) : (
+                  <button onClick={() => setNotice('Repository URL not added yet.')}><Code2 size={16} /> Repository placeholder</button>
+                )}
+                <button onClick={() => setNotice('Live demo URL not added yet.')}><ExternalLink size={16} /> Live demo placeholder</button>
+              </div>
             </motion.div>
           </motion.div>
         )}
